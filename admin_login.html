@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Admin Login — Chief Amb. Elias Foundation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --gold: #b8860b;
+    --gold-light: #d4a82a;
+    --gold-pale: #f5e9c8;
+    --navy: #0b1a2e;
+    --navy-mid: #132640;
+    --navy-light: #1c3557;
+    --white: #faf9f6;
+    --grey: #6b7280;
+    --error: #c0392b;
+    --success: #27ae60;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { height: 100%; font-size: 16px; }
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Background patterns */
+  .bg-pattern {
+    position: fixed; inset: 0; pointer-events: none;
+    opacity: .04;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 49px, rgba(184,134,11,1) 49px, rgba(184,134,11,1) 50px),
+      repeating-linear-gradient(90deg, transparent, transparent 49px, rgba(184,134,11,1) 49px, rgba(184,134,11,1) 50px);
+  }
+  .bg-glow1 {
+    position: fixed; width: 700px; height: 700px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(184,134,11,.1) 0%, transparent 70%);
+    top: -200px; right: -200px; pointer-events: none;
+  }
+  .bg-glow2 {
+    position: fixed; width: 500px; height: 500px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(184,134,11,.06) 0%, transparent 70%);
+    bottom: -150px; left: -100px; pointer-events: none;
+  }
+
+  /* Login Card */
+  .login-wrap {
+    position: relative; z-index: 10;
+    width: 100%; max-width: 460px;
+    padding: 1.5rem;
+    animation: fadeUp .8s ease forwards;
+  }
+
+  @keyframes fadeUp { from { opacity:0; transform:translateY(28px); } to { opacity:1; transform:translateY(0); } }
+
+  /* Header */
+  .login-header {
+    text-align: center; margin-bottom: 2.5rem;
+  }
+  .emblem {
+    width: 68px; height: 68px;
+    border: 1.5px solid var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.2rem;
+    position: relative;
+  }
+  .emblem::before {
+    content: '';
+    position: absolute; inset: 5px;
+    border: 1px solid rgba(184,134,11,.3);
+    border-radius: 50%;
+  }
+  .emblem span { font-family:'Cormorant Garamond',serif; color:var(--gold); font-size:1.8rem; font-weight:700; }
+  .login-header h1 { font-family:'Cormorant Garamond',serif; font-size:1.7rem; font-weight:600; color:var(--white); margin-bottom:.3rem; }
+  .login-header p { color:rgba(250,249,246,.45); font-size:.78rem; letter-spacing:.15em; text-transform:uppercase; }
+
+  /* Card */
+  .card {
+    background: rgba(255,255,255,.04);
+    border: 1px solid rgba(184,134,11,.25);
+    border-radius: 6px;
+    padding: 2.5rem 2.2rem;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(12px);
+  }
+  .card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .section-label {
+    font-size:.72rem; letter-spacing:.2em; text-transform:uppercase;
+    color:var(--gold); font-weight:500; margin-bottom:1.8rem; display:block; text-align:center;
+  }
+
+  /* Form */
+  .form-group { margin-bottom: 1.3rem; }
+  .form-group label {
+    display: block; color: rgba(250,249,246,.55);
+    font-size: .72rem; letter-spacing: .12em; text-transform: uppercase;
+    margin-bottom: .5rem; font-weight: 500;
+  }
+  .input-wrap { position: relative; }
+  .input-wrap .icon {
+    position: absolute; left: .9rem; top: 50%; transform: translateY(-50%);
+    color: rgba(184,134,11,.5); font-size: .95rem; pointer-events: none;
+  }
+  .form-group input {
+    width: 100%;
+    background: rgba(255,255,255,.05);
+    border: 1px solid rgba(255,255,255,.12);
+    color: var(--white);
+    padding: .85rem 1rem .85rem 2.6rem;
+    border-radius: 3px;
+    font-family: 'Jost', sans-serif;
+    font-size: .92rem;
+    outline: none;
+    transition: border .3s, background .3s;
+  }
+  .form-group input:focus {
+    border-color: var(--gold);
+    background: rgba(184,134,11,.05);
+  }
+  .form-group input::placeholder { color: rgba(255,255,255,.25); }
+  .form-group input.error { border-color: var(--error); }
+
+  .toggle-pass {
+    position: absolute; right: .9rem; top: 50%; transform: translateY(-50%);
+    background: none; border: none; cursor: pointer;
+    color: rgba(250,249,246,.35); font-size: .9rem; transition: color .3s;
+    font-family: 'Jost', sans-serif; font-size: .75rem; letter-spacing: .04em;
+  }
+  .toggle-pass:hover { color: var(--gold); }
+
+  .form-options {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 1.8rem; margin-top: -.3rem;
+  }
+  .remember {
+    display: flex; align-items: center; gap: .5rem;
+    color: rgba(250,249,246,.5); font-size: .8rem; cursor: pointer;
+  }
+  .remember input[type="checkbox"] { accent-color: var(--gold); width: 14px; height: 14px; cursor: pointer; }
+  .forgot { color: var(--gold); font-size: .8rem; text-decoration: none; transition: opacity .3s; }
+  .forgot:hover { opacity: .75; }
+
+  .btn-login {
+    width: 100%;
+    background: var(--gold);
+    color: var(--navy);
+    border: none;
+    padding: .95rem;
+    border-radius: 3px;
+    font-family: 'Jost', sans-serif;
+    font-weight: 700;
+    font-size: .88rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all .3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-login::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,.15) 50%, transparent 100%);
+    transform: translateX(-100%);
+    transition: transform .5s;
+  }
+  .btn-login:hover { background: var(--gold-light); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(184,134,11,.3); }
+  .btn-login:hover::after { transform: translateX(100%); }
+  .btn-login:active { transform: translateY(0); }
+  .btn-login:disabled { opacity: .6; cursor: not-allowed; transform: none; }
+
+  /* Alert */
+  .alert {
+    padding: .85rem 1rem;
+    border-radius: 3px;
+    font-size: .83rem;
+    margin-bottom: 1.3rem;
+    display: none;
+    align-items: center;
+    gap: .6rem;
+  }
+  .alert.error { background: rgba(192,57,43,.12); border: 1px solid rgba(192,57,43,.3); color: #e74c3c; display: flex; }
+  .alert.success { background: rgba(39,174,96,.1); border: 1px solid rgba(39,174,96,.3); color: #2ecc71; display: flex; }
+
+  /* Footer note */
+  .login-footer { text-align: center; margin-top: 1.8rem; }
+  .login-footer p { color: rgba(250,249,246,.3); font-size: .75rem; letter-spacing: .05em; }
+  .login-footer a { color: var(--gold); text-decoration: none; transition: opacity .3s; }
+  .login-footer a:hover { opacity: .75; }
+
+  /* Spinner */
+  .spinner { display: inline-block; width: 16px; height: 16px; border: 2px solid rgba(11,26,46,.3); border-top-color: var(--navy); border-radius: 50%; animation: spin .7s linear infinite; vertical-align: middle; margin-right: .4rem; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+
+<div class="bg-pattern"></div>
+<div class="bg-glow1"></div>
+<div class="bg-glow2"></div>
+
+<div class="login-wrap">
+  <div class="login-header">
+    <div class="emblem"><span>E</span></div>
+    <h1>Foundation Admin</h1>
+    <p>Secure Access Portal</p>
+  </div>
+
+  <div class="card">
+    <span class="section-label">Administrator Sign In</span>
+
+    <div class="alert" id="alertBox">
+      <span id="alertIcon">⚠</span>
+      <span id="alertMsg"></span>
+    </div>
+
+    <div class="form-group">
+      <label for="username">Username</label>
+      <div class="input-wrap">
+        <span class="icon">👤</span>
+        <input type="text" id="username" placeholder="Enter your username" autocomplete="username"/>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="password">Password</label>
+      <div class="input-wrap">
+        <span class="icon">🔒</span>
+        <input type="password" id="password" placeholder="Enter your password" autocomplete="current-password"/>
+        <button class="toggle-pass" type="button" onclick="togglePass()">SHOW</button>
+      </div>
+    </div>
+
+    <div class="form-options">
+      <label class="remember">
+        <input type="checkbox" id="remember"/>
+        Remember me
+      </label>
+      <a href="#" class="forgot">Forgot password?</a>
+    </div>
+
+    <button class="btn-login" id="loginBtn" onclick="handleLogin()">Sign In to Dashboard</button>
+  </div>
+
+  <div class="login-footer">
+    <p>Return to <a href="index.html">Foundation Website</a> &nbsp;·&nbsp; <a href="#">Support</a></p>
+  </div>
+</div>
+
+<script>
+  // Demo credentials
+  const CREDENTIALS = { username: 'admin', password: 'elias2025' };
+
+  function togglePass() {
+    const input = document.getElementById('password');
+    const btn = document.querySelector('.toggle-pass');
+    if (input.type === 'password') { input.type = 'text'; btn.textContent = 'HIDE'; }
+    else { input.type = 'password'; btn.textContent = 'SHOW'; }
+  }
+
+  function showAlert(msg, type = 'error') {
+    const box = document.getElementById('alertBox');
+    const icon = document.getElementById('alertIcon');
+    const msgEl = document.getElementById('alertMsg');
+    box.className = 'alert ' + type;
+    icon.textContent = type === 'error' ? '⚠' : '✓';
+    msgEl.textContent = msg;
+    box.style.display = 'flex';
+  }
+
+  function clearAlert() { document.getElementById('alertBox').style.display = 'none'; }
+
+  function handleLogin() {
+    clearAlert();
+    const username = document.getElementById('username').value.trim();
+    const password = document.getElementById('password').value;
+    const btn = document.getElementById('loginBtn');
+
+    if (!username) { document.getElementById('username').classList.add('error'); showAlert('Please enter your username.'); return; }
+    if (!password) { document.getElementById('password').classList.add('error'); showAlert('Please enter your password.'); return; }
+    document.getElementById('username').classList.remove('error');
+    document.getElementById('password').classList.remove('error');
+
+    // Loading state
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span> Authenticating...';
+
+    setTimeout(() => {
+      if (username === CREDENTIALS.username && password === CREDENTIALS.password) {
+        showAlert('Login successful! Redirecting...', 'success');
+        setTimeout(() => { window.location.href = 'admin-panel.html'; }, 900);
+      } else {
+        showAlert('Invalid username or password. Please try again.');
+        btn.disabled = false;
+        btn.textContent = 'Sign In to Dashboard';
+      }
+    }, 1200);
+  }
+
+  // Enter key
+  document.addEventListener('keydown', e => { if (e.key === 'Enter') handleLogin(); });
+</script>
+</body>
+</html>

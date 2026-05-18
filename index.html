@@ -72,8 +72,18 @@
   .nav-links a:hover { color: var(--gold); }
   .nav-links a:hover::after { width: 100%; }
   .nav-cta { background: var(--gold); color: var(--navy) !important; padding: .5rem 1.3rem !important; border-radius: 2px; font-weight:600 !important; }
-  .nav-cta:hover { background: var(--gold-light); color: var(--navy) !important; }
+  .nav-cta:hover { background: var(--gold-light) !important; color: var(--navy) !important; }
   .nav-cta::after { display:none !important; }
+  .nav-admin {
+    border: 1px solid rgba(184,134,11,.5) !important;
+    color: var(--gold) !important;
+    padding: .45rem 1rem !important;
+    border-radius: 2px;
+    font-size: .75rem !important;
+    letter-spacing: .1em !important;
+  }
+  .nav-admin:hover { background: rgba(184,134,11,.1) !important; }
+  .nav-admin::after { display:none !important; }
   .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none; padding:.3rem; }
   .hamburger span { display:block; width:24px; height:2px; background:var(--white); transition: all .3s; }
   .mobile-menu { display:none; flex-direction:column; background:var(--navy-mid); border-top:1px solid rgba(184,134,11,.2); padding:1.2rem 2rem 1.5rem; }
@@ -177,16 +187,16 @@
   /* GALLERY */
   #gallery { background:var(--white); }
   .gallery-header { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:3rem; flex-wrap:wrap; gap:1rem; }
-  .gallery-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.2rem; }
-  .gallery-item { border-radius:4px; overflow:hidden; position:relative; cursor:pointer; }
-  .gallery-item img { width:100%; height:340px; object-fit:cover; display:block; transition:transform .5s; }
-  .gallery-item:hover img { transform:scale(1.04); }
-  .gallery-overlay { position:absolute; inset:0; background:linear-gradient(to top,rgba(11,26,46,.85) 0%,transparent 50%); opacity:0; transition:opacity .4s; }
-  .gallery-item:hover .gallery-overlay { opacity:1; }
-  .gallery-caption { position:absolute; bottom:1.5rem; left:1.5rem; right:1.5rem; color:var(--white); transform:translateY(10px); transition:transform .4s; opacity:0; }
-  .gallery-item:hover .gallery-caption { opacity:1; transform:translateY(0); }
+  .gallery-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  .gallery-item { border-radius: 4px; overflow: hidden; position: relative; cursor: pointer; }
+  .gallery-item img { width: 100%; height: 340px; object-fit: cover; display: block; transition: transform .5s; }
+  .gallery-item:hover img { transform: scale(1.04); }
+  .gallery-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(11,26,46,.88) 0%, rgba(11,26,46,.2) 60%, transparent 100%); opacity: 0; transition: opacity .4s; }
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+  .gallery-caption { position: absolute; bottom: 1.5rem; left: 1.5rem; right: 1.5rem; color: var(--white); transform: translateY(12px); transition: transform .4s, opacity .4s; opacity: 0; }
+  .gallery-item:hover .gallery-caption { opacity: 1; transform: translateY(0); }
   .gallery-caption h4 { font-family:'Cormorant Garamond',serif; font-size:1.3rem; margin-bottom:.3rem; }
-  .gallery-caption p { font-size:.8rem; color:rgba(255,255,255,.7); }
+  .gallery-caption p { font-size:.82rem; color:rgba(255,255,255,.75); line-height:1.5; }
 
   /* FOUNDATION INFO */
   #foundation { background:var(--navy-mid); }
@@ -242,10 +252,7 @@
   /* BANK ACCOUNT DETAILS */
   .bank-section-label { color:rgba(250,249,246,.5); font-size:.75rem; letter-spacing:.15em; text-transform:uppercase; text-align:center; margin-bottom:1rem; font-weight:500; display:block; }
   .bank-details { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin:0 0 2rem; text-align:left; }
-  .bank-card {
-    background:rgba(255,255,255,.05); border:1px solid rgba(184,134,11,.3);
-    border-radius:4px; padding:1.4rem 1.5rem; position:relative; overflow:hidden; transition:border-color .3s;
-  }
+  .bank-card { background:rgba(255,255,255,.05); border:1px solid rgba(184,134,11,.3); border-radius:4px; padding:1.4rem 1.5rem; position:relative; overflow:hidden; transition:border-color .3s; }
   .bank-card::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,transparent,var(--gold),transparent); }
   .bank-card:hover { border-color:var(--gold); }
   .bank-name { color:var(--gold); font-size:.7rem; letter-spacing:.15em; text-transform:uppercase; font-weight:600; margin-bottom:.9rem; display:flex; align-items:center; gap:.5rem; }
@@ -324,27 +331,10 @@
     .donate-form { flex-direction:column; }
     .footer-bottom { flex-direction:column; text-align:center; }
     .bank-details { grid-template-columns:1fr; }
-
-    /* ── MOBILE FOUNDER FIX ── */
-    .founder-img-wrap {
-      position: static !important;
-      top: auto !important;
-    }
-    .founder-img-frame img {
-      height: 300px;
-      object-fit: cover;
-      object-position: top center;
-      width: 100%;
-      display: block;
-    }
-    .founder-img-frame::before {
-      background: linear-gradient(to top, rgba(11,26,46,.9) 0%, transparent 50%);
-    }
-    .founder-badge {
-      position: absolute;
-      bottom: 0; left: 0; right: 0;
-      padding: 1rem 1.2rem;
-    }
+    .founder-img-wrap { position: static !important; top: auto !important; }
+    .founder-img-frame img { height: 300px; object-fit: cover; object-position: top center; width: 100%; display: block; }
+    .founder-img-frame::before { background: linear-gradient(to top, rgba(11,26,46,.9) 0%, transparent 50%); }
+    .founder-badge { position: absolute; bottom: 0; left: 0; right: 0; padding: 1rem 1.2rem; }
     .founder-name { font-size: 1.1rem; }
     .founder-title-badge { font-size: .65rem; }
   }
@@ -379,6 +369,7 @@
       <li><a href="#gallery">Gallery</a></li>
       <li><a href="#contact">Contact</a></li>
       <li><a href="#donate" class="nav-cta">Donate</a></li>
+      <li><a href="admin-login.html" class="nav-admin">Admin</a></li>
     </ul>
     <button class="hamburger" id="hamburger" aria-label="Menu">
       <span></span><span></span><span></span>
@@ -393,6 +384,7 @@
     <a href="#gallery">Gallery</a>
     <a href="#contact">Contact</a>
     <a href="#donate">Donate Now</a>
+    <a href="admin-login.html">Admin Login</a>
   </div>
 </nav>
 
@@ -412,7 +404,7 @@
       </div>
       <div class="hero-stats">
         <div class="stat"><div class="stat-num">4</div><div class="stat-label">Core Programs</div></div>
-        <div class="stat"><div class="stat-num">∞</div><div class="stat-label">Lives Impacted</div></div>
+        <div class="stat"><div class="stat-num">&#8734;</div><div class="stat-label">Lives Impacted</div></div>
         <div class="stat"><div class="stat-num">1</div><div class="stat-label">Unified Vision</div></div>
       </div>
     </div>
@@ -466,33 +458,33 @@
         <div class="prog-card-top">
           <div class="prog-icon">🎓</div><div class="prog-num">Program 01</div>
           <h3 class="prog-title">Scholarship &amp; Education</h3>
-          <p class="prog-text">We provide scholarships and educational resources to disadvantaged students, ensuring that financial barriers do not stand between a young mind and their full potential. Our educational outreach includes learning materials, mentorship, and academic support.</p>
+          <p class="prog-text">We provide scholarships and educational resources to disadvantaged students, ensuring that financial barriers do not stand between a young mind and their full potential.</p>
         </div>
-        <div class="prog-card-foot">Learn More <span>→</span></div>
+        <div class="prog-card-foot">Learn More <span>&#8594;</span></div>
       </div>
       <div class="prog-card reveal">
         <div class="prog-card-top">
           <div class="prog-icon">🏥</div><div class="prog-num">Program 02</div>
           <h3 class="prog-title">Healthcare Access</h3>
-          <p class="prog-text">We support healthcare initiatives and provide access to medical care for underserved communities through medical outreach programs, health screenings, and partnerships with healthcare providers dedicated to equitable service delivery.</p>
+          <p class="prog-text">We support healthcare initiatives and provide access to medical care for underserved communities through outreach programs, health screenings, and partnerships with healthcare providers.</p>
         </div>
-        <div class="prog-card-foot">Learn More <span>→</span></div>
+        <div class="prog-card-foot">Learn More <span>&#8594;</span></div>
       </div>
       <div class="prog-card reveal">
         <div class="prog-card-top">
           <div class="prog-icon">💡</div><div class="prog-num">Program 03</div>
           <h3 class="prog-title">Economic Empowerment</h3>
-          <p class="prog-text">We promote economic empowerment through job training, entrepreneurship programs, and financial literacy workshops. Our initiatives equip individuals with practical skills necessary for self-reliance and long-term economic stability.</p>
+          <p class="prog-text">We promote economic empowerment through job training, entrepreneurship programs, and financial literacy workshops that equip individuals with practical skills for self-reliance.</p>
         </div>
-        <div class="prog-card-foot">Learn More <span>→</span></div>
+        <div class="prog-card-foot">Learn More <span>&#8594;</span></div>
       </div>
       <div class="prog-card reveal">
         <div class="prog-card-top">
           <div class="prog-icon">🌍</div><div class="prog-num">Program 04</div>
           <h3 class="prog-title">Community Development</h3>
-          <p class="prog-text">We foster community development and social cohesion through cultural and recreational activities that promote unity and collective growth. By bringing people together, we build stronger, more resilient communities.</p>
+          <p class="prog-text">We foster community development and social cohesion through cultural and recreational activities that promote unity and collective growth.</p>
         </div>
-        <div class="prog-card-foot">Learn More <span>→</span></div>
+        <div class="prog-card-foot">Learn More <span>&#8594;</span></div>
       </div>
     </div>
   </div>
@@ -540,8 +532,8 @@
         </div>
         <div class="bio-block reveal">
           <h3>Educational Journey</h3>
-          <p>His educational journey began in Benin City, Edo State, where he obtained his First School Leaving Certificate (FSLC) and later earned his WAEC qualification. Driven by a strong passion for academic and professional development, he proceeded to Abubakar Tafawa Balewa University, Bauchi, obtaining a B.Sc. in Computer Engineering, followed by an HND in Public Administration from Federal Polytechnic, Bauchi.</p>
-          <p>In pursuit of peacebuilding and leadership knowledge, he enrolled at the University of Port Harcourt, earning a B.Sc. in Peace Studies and Conflict Resolution, and later a Master's Degree in Criminology and Security Studies (2018–2019).</p>
+          <p>His educational journey began in Benin City, Edo State, where he obtained his First School Leaving Certificate (FSLC) and later earned his WAEC qualification. He proceeded to Abubakar Tafawa Balewa University, Bauchi, obtaining a B.Sc. in Computer Engineering, followed by an HND in Public Administration from Federal Polytechnic, Bauchi.</p>
+          <p>He enrolled at the University of Port Harcourt, earning a B.Sc. in Peace Studies and Conflict Resolution, and later a Master's Degree in Criminology and Security Studies (2018–2019).</p>
           <div class="credentials">
             <div class="cred-item"><div class="cred-label">B.Sc. Computer Engineering</div><div class="cred-value" style="color:rgba(250,249,246,.8);">ATBU, Bauchi</div></div>
             <div class="cred-item"><div class="cred-label">HND Public Administration</div><div class="cred-value" style="color:rgba(250,249,246,.8);">Fed. Polytechnic, Bauchi</div></div>
@@ -551,16 +543,15 @@
         </div>
         <div class="bio-block reveal">
           <h3>Military Career</h3>
-          <p>Chief Amb. Uwaegbulem Elias Onyebuchi began his professional career in the Nigerian Armed Forces. During his military service, he underwent extensive professional and tactical training, including specialized training as a Special Forces operative. He was deployed for insurgency operations in Northern Nigeria and participated in various national and international assignments, earning commendations and leadership responsibilities before voluntarily resigning to pursue broader entrepreneurial opportunities.</p>
+          <p>Chief Amb. Uwaegbulem Elias Onyebuchi began his professional career in the Nigerian Armed Forces, undergoing extensive professional and tactical training, including specialized training as a Special Forces operative. He was deployed for insurgency operations in Northern Nigeria and participated in various national and international assignments before voluntarily resigning to pursue broader entrepreneurial opportunities.</p>
         </div>
         <div class="bio-block reveal">
           <h3>Business &amp; Entrepreneurship</h3>
-          <p>Following his military service, he founded Multilink Security and Logistics Limited, providing reputable security and logistics services. He is also the promoter of Prime Developers Real Estate Company, contributing to property development within Nigeria's real estate sector. Together, these ventures form the Elias Group of Companies.</p>
+          <p>Following his military service, he founded Multilink Security and Logistics Limited, providing reputable security and logistics services. He is also the promoter of Prime Developers Real Estate Company. Together, these ventures form the Elias Group of Companies.</p>
         </div>
         <div class="bio-block reveal">
           <h3>Humanitarian Legacy</h3>
-          <p>Beyond business, Chief Amb. Uwaegbulem Elias Onyebuchi is deeply committed to humanitarian service and community development. His dedication to uplifting individuals, supporting the less privileged, and strengthening communities inspired the establishment of the Chief Amb. Ugochinyere Foundation — a humanitarian organization focused on empowerment, social support, and community advancement.</p>
-          <p>He is widely respected for his dedication to service, leadership excellence, and unwavering commitment to societal progress. His life reflects a remarkable blend of academic achievement, military discipline, professional competence, entrepreneurship, and humanitarian service.</p>
+          <p>Beyond business, Chief Amb. Uwaegbulem Elias Onyebuchi is deeply committed to humanitarian service and community development. His dedication inspired the establishment of the Chief Amb. Ugochinyere Foundation — a humanitarian organization focused on empowerment, social support, and community advancement.</p>
         </div>
       </div>
     </div>
@@ -588,7 +579,7 @@
         <div class="divider"></div>
         <p class="section-desc light">Four specialized committees work collaboratively to implement projects and mobilize resources.</p>
         <div class="committees">
-          <div class="committee-card"><div class="committee-icon">⚙️</div><div><div class="committee-name">Executive Committee</div><div class="committee-desc">Oversees day-to-day operations and strategic implementation of all foundation programs</div></div></div>
+          <div class="committee-card"><div class="committee-icon">&#9881;&#65039;</div><div><div class="committee-name">Executive Committee</div><div class="committee-desc">Oversees day-to-day operations and strategic implementation of all foundation programs</div></div></div>
           <div class="committee-card"><div class="committee-icon">💰</div><div><div class="committee-name">Finance Committee</div><div class="committee-desc">Manages financial planning, budgeting, and transparent accounting of all resources</div></div></div>
           <div class="committee-card"><div class="committee-icon">📋</div><div><div class="committee-name">Programs Committee</div><div class="committee-desc">Designs, implements, and evaluates all foundation programs for maximum social impact</div></div></div>
           <div class="committee-card"><div class="committee-icon">🌐</div><div><div class="committee-name">Fundraising Committee</div><div class="committee-desc">Mobilizes resources and partnerships to sustain the foundation's vision and growth</div></div></div>
@@ -608,16 +599,22 @@
       </div>
       <p style="color:var(--grey);font-size:.88rem;line-height:1.7;max-width:320px;">Moments from our programs, outreach activities, and the dedicated people making it all possible.</p>
     </div>
-    <div class="gallery-grid">
+    <div class="gallery-grid" id="galleryGrid">
       <div class="gallery-item reveal">
-        <img src="picture2.jpeg" alt="Foundation Team" onerror="this.style.background='linear-gradient(135deg,#0b1a2e,#1c3557)';this.removeAttribute('src')"/>
+        <img src="picture2.jpeg" alt="Foundation Team" onerror="this.parentElement.style.display='none'"/>
         <div class="gallery-overlay"></div>
-        <div class="gallery-caption"><h4>Our Foundation Team</h4><p>Dedicated professionals committed to our mission of service</p></div>
+        <div class="gallery-caption">
+          <h4>Our Foundation Team</h4>
+          <p>Dedicated professionals committed to our mission of service</p>
+        </div>
       </div>
       <div class="gallery-item reveal">
-        <img src="picture3.jpeg" alt="Foundation Activities" onerror="this.style.background='linear-gradient(135deg,#132640,#0b1a2e)';this.removeAttribute('src')"/>
+        <img src="picture3.jpeg" alt="Foundation Activities" onerror="this.parentElement.style.display='none'"/>
         <div class="gallery-overlay"></div>
-        <div class="gallery-caption"><h4>Community Outreach</h4><p>Bringing our programs directly to those who need it most</p></div>
+        <div class="gallery-caption">
+          <h4>Community Outreach</h4>
+          <p>Bringing our programs directly to those who need it most</p>
+        </div>
       </div>
     </div>
   </div>
@@ -644,32 +641,25 @@
     <div class="donate-eyebrow reveal">Make a Difference Today</div>
     <h2 class="donate-title reveal">Your Support Changes<br/>Lives Forever</h2>
     <p class="donate-desc reveal">Every contribution to the Chief Amb. Elias Foundation goes directly toward education, healthcare, and economic empowerment programs serving Nigeria's most underserved communities.</p>
-
     <div class="donate-amounts reveal">
-      <button class="amt-btn" onclick="selectAmt(this,'5,000')">₦5,000</button>
-      <button class="amt-btn active" onclick="selectAmt(this,'10,000')">₦10,000</button>
-      <button class="amt-btn" onclick="selectAmt(this,'25,000')">₦25,000</button>
-      <button class="amt-btn" onclick="selectAmt(this,'50,000')">₦50,000</button>
-      <button class="amt-btn" onclick="selectAmt(this,'other')">Custom</button>
+      <button class="amt-btn" onclick="selectAmt(this)">&#8358;5,000</button>
+      <button class="amt-btn active" onclick="selectAmt(this)">&#8358;10,000</button>
+      <button class="amt-btn" onclick="selectAmt(this)">&#8358;25,000</button>
+      <button class="amt-btn" onclick="selectAmt(this)">&#8358;50,000</button>
+      <button class="amt-btn" onclick="selectAmt(this)">Custom</button>
     </div>
-
-    <!-- BANK DETAILS -->
     <div class="reveal">
       <span class="bank-section-label">Transfer directly to our accounts</span>
       <div class="bank-details">
-
         <div class="bank-card">
           <div class="bank-name">Zenith Bank</div>
-
           <div class="bank-currency-tag">NGN Account</div>
           <div class="bank-account">
             <div class="bank-account-label">Account Number</div>
             <div class="bank-account-num">1311066747</div>
             <div class="bank-account-name">Chief Amb. Ugochinyere Elias Foundation</div>
           </div>
-
           <div class="bank-divider"></div>
-
           <div class="bank-currency-tag">USD Account</div>
           <div class="bank-account">
             <div class="bank-account-label">Account Number</div>
@@ -677,7 +667,6 @@
             <div class="bank-account-name">Chief Amb. Ugochinyere Elias Foundation</div>
           </div>
         </div>
-
         <div class="bank-card">
           <div class="bank-name">FCMB</div>
           <div class="bank-currency-tag">NGN Account</div>
@@ -687,15 +676,13 @@
             <div class="bank-account-name">Chief Amb. Ugochinyere Elias Foundation</div>
           </div>
         </div>
-
       </div>
     </div>
-
     <div class="donate-form reveal">
       <input type="text" class="donate-input" id="donorName" placeholder="Your Full Name"/>
       <input type="email" class="donate-input" id="donorEmail" placeholder="Email Address"/>
     </div>
-    <button class="btn-primary reveal" onclick="handleDonate()" style="font-size:.9rem;padding:1rem 2.5rem;">Confirm Donation &rarr;</button>
+    <button class="btn-primary reveal" onclick="handleDonate()" style="font-size:.9rem;padding:1rem 2.5rem;">Confirm Donation &#8594;</button>
     <p class="donate-note reveal" style="margin-top:1rem;">All donations are received in good faith and used transparently for our programs.</p>
   </div>
 </section>
@@ -741,8 +728,7 @@
     </div>
   </div>
 </section>
-<!--working commit-->
-<!--n-->
+
 <footer>
   <div class="footer-top">
     <div class="footer-brand">
@@ -792,64 +778,109 @@
 </footer>
 
 <div class="toast" id="toast"></div>
-<button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">↑</button>
+<button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">&#8593;</button>
 
 <script>
-  window.addEventListener('load',()=>{ setTimeout(()=>document.getElementById('preloader').classList.add('hidden'),900); });
+  const API = 'http://localhost:5000/api';
 
-  const navbar = document.getElementById('navbar');
-  window.addEventListener('scroll',()=>{
-    navbar.classList.toggle('scrolled',window.scrollY>60);
-    document.getElementById('scrollTop').classList.toggle('visible',window.scrollY>400);
-    checkReveal(); countUp();
+  window.addEventListener('load', () => {
+    setTimeout(() => document.getElementById('preloader').classList.add('hidden'), 900);
   });
 
-  document.getElementById('hamburger').addEventListener('click',function(){ document.getElementById('mobileMenu').classList.toggle('open'); });
-  document.querySelectorAll('.mobile-menu a').forEach(a=>a.addEventListener('click',()=>{ document.getElementById('mobileMenu').classList.remove('open'); }));
-  document.addEventListener('click',e=>{ if(!e.target.closest('nav')) document.getElementById('mobileMenu').classList.remove('open'); });
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+    document.getElementById('scrollTop').classList.toggle('visible', window.scrollY > 400);
+    checkReveal();
+    countUp();
+  });
 
-  function checkReveal(){
-    document.querySelectorAll('.reveal').forEach(el=>{ if(el.getBoundingClientRect().top < window.innerHeight - 60) el.classList.add('visible'); });
+  document.getElementById('hamburger').addEventListener('click', () => {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  });
+  document.querySelectorAll('.mobile-menu a').forEach(a => a.addEventListener('click', () => {
+    document.getElementById('mobileMenu').classList.remove('open');
+  }));
+  document.addEventListener('click', e => {
+    if (!e.target.closest('nav')) document.getElementById('mobileMenu').classList.remove('open');
+  });
+
+  function checkReveal() {
+    document.querySelectorAll('.reveal').forEach(el => {
+      if (el.getBoundingClientRect().top < window.innerHeight - 60) el.classList.add('visible');
+    });
   }
   checkReveal();
 
   let counted = false;
-  function countUp(){
-    if(counted) return;
+  function countUp() {
+    if (counted) return;
     const sec = document.getElementById('impact');
-    if(!sec) return;
-    if(sec.getBoundingClientRect().top < window.innerHeight){
-      counted = true;
-      document.querySelectorAll('[data-count]').forEach(el=>{
-        const target = +el.dataset.count; let curr = 0;
-        const step = Math.max(1,Math.floor(target/60));
-        const interval = setInterval(()=>{ curr = Math.min(curr+step,target); el.textContent = curr.toLocaleString()+(target>100?'+':''); if(curr>=target) clearInterval(interval); },30);
+    if (!sec || sec.getBoundingClientRect().top >= window.innerHeight) return;
+    counted = true;
+    document.querySelectorAll('[data-count]').forEach(el => {
+      const target = +el.dataset.count; let curr = 0;
+      const step = Math.max(1, Math.floor(target / 60));
+      const iv = setInterval(() => {
+        curr = Math.min(curr + step, target);
+        el.textContent = curr.toLocaleString() + (target > 100 ? '+' : '');
+        if (curr >= target) clearInterval(iv);
+      }, 30);
+    });
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg; t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3500);
+  }
+
+  function selectAmt(btn) {
+    document.querySelectorAll('.amt-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  function handleDonate() {
+    const name  = document.getElementById('donorName').value.trim();
+    const email = document.getElementById('donorEmail').value.trim();
+    if (!name || !email) { showToast('Please enter your name and email to proceed.'); return; }
+    if (!/\S+@\S+\.\S+/.test(email)) { showToast('Please enter a valid email address.'); return; }
+    showToast('Thank you, ' + name + '! Please use the bank details above to complete your transfer. God bless you!');
+    document.getElementById('donorName').value = '';
+    document.getElementById('donorEmail').value = '';
+  }
+
+  function sendContact() {
+    const name  = document.getElementById('cfName').value.trim();
+    const email = document.getElementById('cfEmail').value.trim();
+    const msg   = document.getElementById('cfMsg').value.trim();
+    if (!name || !email || !msg) { showToast('Please fill in all required fields.'); return; }
+    showToast('Thank you, ' + name + '! Your message has been received. We will respond within 2-3 business days.');
+    ['cfName','cfSurname','cfEmail','cfMsg'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('cfType').selectedIndex = 0;
+  }
+
+  async function loadGallery() {
+    try {
+      const res = await fetch(API + '/gallery');
+      if (!res.ok) return;
+      const photos = await res.json();
+      if (!photos.length) return;
+      const grid = document.getElementById('galleryGrid');
+      photos.forEach(p => {
+        const item = document.createElement('div');
+        item.className = 'gallery-item reveal';
+        item.innerHTML =
+          '<img src="http://localhost:5000' + p.image_url + '" alt="' + p.title + '" onerror="this.parentElement.style.display=\'none\'"/>' +
+          '<div class="gallery-overlay"></div>' +
+          '<div class="gallery-caption"><h4>' + p.title + '</h4><p>' + p.description + '</p></div>';
+        grid.appendChild(item);
       });
-    }
+      checkReveal();
+    } catch(e) { /* Backend not reachable — static images still show */ }
   }
 
-  function showToast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),3500); }
-  function selectAmt(btn,val){ document.querySelectorAll('.amt-btn').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); }
-
-  function handleDonate(){
-    const name=document.getElementById('donorName').value.trim();
-    const email=document.getElementById('donorEmail').value.trim();
-    if(!name||!email){ showToast('Please enter your name and email to proceed.'); return; }
-    if(!/\S+@\S+\.\S+/.test(email)){ showToast('Please enter a valid email address.'); return; }
-    showToast('Thank you, '+name+'! Please use the bank details above to complete your transfer. God bless you! 🙏');
-    document.getElementById('donorName').value=''; document.getElementById('donorEmail').value='';
-  }
-
-  function sendContact(){
-    const name=document.getElementById('cfName').value.trim();
-    const email=document.getElementById('cfEmail').value.trim();
-    const msg=document.getElementById('cfMsg').value.trim();
-    if(!name||!email||!msg){ showToast('Please fill in all required fields.'); return; }
-    showToast('Thank you, '+name+'! Your message has been received. We will respond within 2–3 business days.');
-    ['cfName','cfSurname','cfEmail','cfMsg'].forEach(id=>document.getElementById(id).value='');
-    document.getElementById('cfType').selectedIndex=0;
-  }
-
+  loadGallery();
 </script>
 </body>
 </html>
