@@ -74,6 +74,7 @@
   .nav-cta { background: var(--gold); color: var(--navy) !important; padding: .5rem 1.3rem !important; border-radius: 2px; font-weight:600 !important; }
   .nav-cta:hover { background: var(--gold-light) !important; color: var(--navy) !important; }
   .nav-cta::after { display:none !important; }
+  /* Admin login link — subtle outline style */
   .nav-admin {
     border: 1px solid rgba(184,134,11,.5) !important;
     color: var(--gold) !important;
@@ -187,13 +188,39 @@
   /* GALLERY */
   #gallery { background:var(--white); }
   .gallery-header { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:3rem; flex-wrap:wrap; gap:1rem; }
-  .gallery-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
-  .gallery-item { border-radius: 4px; overflow: hidden; position: relative; cursor: pointer; }
-  .gallery-item img { width: 100%; height: 340px; object-fit: cover; display: block; transition: transform .5s; }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+  }
+  .gallery-item {
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+  }
+  .gallery-item img {
+    width: 100%; height: 340px;
+    object-fit: cover; display: block;
+    transition: transform .5s;
+  }
   .gallery-item:hover img { transform: scale(1.04); }
-  .gallery-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(11,26,46,.88) 0%, rgba(11,26,46,.2) 60%, transparent 100%); opacity: 0; transition: opacity .4s; }
+  /* Overlay always present but invisible until hover */
+  .gallery-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(11,26,46,.88) 0%, rgba(11,26,46,.2) 60%, transparent 100%);
+    opacity: 0;
+    transition: opacity .4s;
+  }
   .gallery-item:hover .gallery-overlay { opacity: 1; }
-  .gallery-caption { position: absolute; bottom: 1.5rem; left: 1.5rem; right: 1.5rem; color: var(--white); transform: translateY(12px); transition: transform .4s, opacity .4s; opacity: 0; }
+  /* Caption slides up on hover */
+  .gallery-caption {
+    position: absolute; bottom: 1.5rem; left: 1.5rem; right: 1.5rem;
+    color: var(--white);
+    transform: translateY(12px);
+    transition: transform .4s, opacity .4s;
+    opacity: 0;
+  }
   .gallery-item:hover .gallery-caption { opacity: 1; transform: translateY(0); }
   .gallery-caption h4 { font-family:'Cormorant Garamond',serif; font-size:1.3rem; margin-bottom:.3rem; }
   .gallery-caption p { font-size:.82rem; color:rgba(255,255,255,.75); line-height:1.5; }
@@ -369,7 +396,7 @@
       <li><a href="#gallery">Gallery</a></li>
       <li><a href="#contact">Contact</a></li>
       <li><a href="#donate" class="nav-cta">Donate</a></li>
-      <li><a href="admin_login.html" class="nav-admin" onclick="window.location.href='admin_login.html'; return false;">Admin</a></li>
+      <li><a href="admin-login.html" class="nav-admin">Admin</a></li>
     </ul>
     <button class="hamburger" id="hamburger" aria-label="Menu">
       <span></span><span></span><span></span>
@@ -384,7 +411,7 @@
     <a href="#gallery">Gallery</a>
     <a href="#contact">Contact</a>
     <a href="#donate">Donate Now</a>
-    <a href="admin_login.html" onclick="window.location.href='admin_login.html'; return false;">Admin Login</a>
+    <a href="admin-login.html">Admin Login</a>
   </div>
 </nav>
 
@@ -404,7 +431,7 @@
       </div>
       <div class="hero-stats">
         <div class="stat"><div class="stat-num">4</div><div class="stat-label">Core Programs</div></div>
-        <div class="stat"><div class="stat-num">&#8734;</div><div class="stat-label">Lives Impacted</div></div>
+        <div class="stat"><div class="stat-num">∞</div><div class="stat-label">Lives Impacted</div></div>
         <div class="stat"><div class="stat-num">1</div><div class="stat-label">Unified Vision</div></div>
       </div>
     </div>
@@ -460,7 +487,7 @@
           <h3 class="prog-title">Scholarship &amp; Education</h3>
           <p class="prog-text">We provide scholarships and educational resources to disadvantaged students, ensuring that financial barriers do not stand between a young mind and their full potential.</p>
         </div>
-        <div class="prog-card-foot">Learn More <span>&#8594;</span></div>
+        <div class="prog-card-foot">Learn More <span>→</span></div>
       </div>
       <div class="prog-card reveal">
         <div class="prog-card-top">
@@ -468,7 +495,7 @@
           <h3 class="prog-title">Healthcare Access</h3>
           <p class="prog-text">We support healthcare initiatives and provide access to medical care for underserved communities through outreach programs, health screenings, and partnerships with healthcare providers.</p>
         </div>
-        <div class="prog-card-foot">Learn More <span>&#8594;</span></div>
+        <div class="prog-card-foot">Learn More <span>→</span></div>
       </div>
       <div class="prog-card reveal">
         <div class="prog-card-top">
@@ -476,7 +503,7 @@
           <h3 class="prog-title">Economic Empowerment</h3>
           <p class="prog-text">We promote economic empowerment through job training, entrepreneurship programs, and financial literacy workshops that equip individuals with practical skills for self-reliance.</p>
         </div>
-        <div class="prog-card-foot">Learn More <span>&#8594;</span></div>
+        <div class="prog-card-foot">Learn More <span>→</span></div>
       </div>
       <div class="prog-card reveal">
         <div class="prog-card-top">
@@ -484,7 +511,7 @@
           <h3 class="prog-title">Community Development</h3>
           <p class="prog-text">We foster community development and social cohesion through cultural and recreational activities that promote unity and collective growth.</p>
         </div>
-        <div class="prog-card-foot">Learn More <span>&#8594;</span></div>
+        <div class="prog-card-foot">Learn More <span>→</span></div>
       </div>
     </div>
   </div>
@@ -579,7 +606,7 @@
         <div class="divider"></div>
         <p class="section-desc light">Four specialized committees work collaboratively to implement projects and mobilize resources.</p>
         <div class="committees">
-          <div class="committee-card"><div class="committee-icon">&#9881;&#65039;</div><div><div class="committee-name">Executive Committee</div><div class="committee-desc">Oversees day-to-day operations and strategic implementation of all foundation programs</div></div></div>
+          <div class="committee-card"><div class="committee-icon">⚙️</div><div><div class="committee-name">Executive Committee</div><div class="committee-desc">Oversees day-to-day operations and strategic implementation of all foundation programs</div></div></div>
           <div class="committee-card"><div class="committee-icon">💰</div><div><div class="committee-name">Finance Committee</div><div class="committee-desc">Manages financial planning, budgeting, and transparent accounting of all resources</div></div></div>
           <div class="committee-card"><div class="committee-icon">📋</div><div><div class="committee-name">Programs Committee</div><div class="committee-desc">Designs, implements, and evaluates all foundation programs for maximum social impact</div></div></div>
           <div class="committee-card"><div class="committee-icon">🌐</div><div><div class="committee-name">Fundraising Committee</div><div class="committee-desc">Mobilizes resources and partnerships to sustain the foundation's vision and growth</div></div></div>
@@ -589,6 +616,7 @@
   </div>
 </section>
 
+<!-- GALLERY — static images + dynamic DB images -->
 <section id="gallery">
   <div class="container">
     <div class="gallery-header reveal">
@@ -600,6 +628,7 @@
       <p style="color:var(--grey);font-size:.88rem;line-height:1.7;max-width:320px;">Moments from our programs, outreach activities, and the dedicated people making it all possible.</p>
     </div>
     <div class="gallery-grid" id="galleryGrid">
+      <!-- Static images always shown -->
       <div class="gallery-item reveal">
         <img src="picture2.jpeg" alt="Foundation Team" onerror="this.parentElement.style.display='none'"/>
         <div class="gallery-overlay"></div>
@@ -616,6 +645,7 @@
           <p>Bringing our programs directly to those who need it most</p>
         </div>
       </div>
+      <!-- DB images injected here by JS -->
     </div>
   </div>
 </section>
@@ -642,11 +672,11 @@
     <h2 class="donate-title reveal">Your Support Changes<br/>Lives Forever</h2>
     <p class="donate-desc reveal">Every contribution to the Chief Amb. Elias Foundation goes directly toward education, healthcare, and economic empowerment programs serving Nigeria's most underserved communities.</p>
     <div class="donate-amounts reveal">
-      <button class="amt-btn" onclick="selectAmt(this)">&#8358;5,000</button>
-      <button class="amt-btn active" onclick="selectAmt(this)">&#8358;10,000</button>
-      <button class="amt-btn" onclick="selectAmt(this)">&#8358;25,000</button>
-      <button class="amt-btn" onclick="selectAmt(this)">&#8358;50,000</button>
-      <button class="amt-btn" onclick="selectAmt(this)">Custom</button>
+      <button class="amt-btn" onclick="selectAmt(this,'5,000')">₦5,000</button>
+      <button class="amt-btn active" onclick="selectAmt(this,'10,000')">₦10,000</button>
+      <button class="amt-btn" onclick="selectAmt(this,'25,000')">₦25,000</button>
+      <button class="amt-btn" onclick="selectAmt(this,'50,000')">₦50,000</button>
+      <button class="amt-btn" onclick="selectAmt(this,'other')">Custom</button>
     </div>
     <div class="reveal">
       <span class="bank-section-label">Transfer directly to our accounts</span>
@@ -682,7 +712,7 @@
       <input type="text" class="donate-input" id="donorName" placeholder="Your Full Name"/>
       <input type="email" class="donate-input" id="donorEmail" placeholder="Email Address"/>
     </div>
-    <button class="btn-primary reveal" onclick="handleDonate()" style="font-size:.9rem;padding:1rem 2.5rem;">Confirm Donation &#8594;</button>
+    <button class="btn-primary reveal" onclick="handleDonate()" style="font-size:.9rem;padding:1rem 2.5rem;">Confirm Donation &rarr;</button>
     <p class="donate-note reveal" style="margin-top:1rem;">All donations are received in good faith and used transparently for our programs.</p>
   </div>
 </section>
@@ -778,15 +808,17 @@
 </footer>
 
 <div class="toast" id="toast"></div>
-<button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">&#8593;</button>
+<button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">↑</button>
 
 <script>
   const API = 'https://backend-production-228ff.up.railway.app/api';
 
+  // ── Preloader ────────────────────────────────────────────────────────────
   window.addEventListener('load', () => {
     setTimeout(() => document.getElementById('preloader').classList.add('hidden'), 900);
   });
 
+  // ── Navbar / scroll ───────────────────────────────────────────────────────
   const navbar = document.getElementById('navbar');
   window.addEventListener('scroll', () => {
     navbar.classList.toggle('scrolled', window.scrollY > 60);
@@ -795,22 +827,18 @@
     countUp();
   });
 
+  // ── Mobile menu ───────────────────────────────────────────────────────────
   document.getElementById('hamburger').addEventListener('click', () => {
     document.getElementById('mobileMenu').classList.toggle('open');
   });
-  document.querySelectorAll('.mobile-menu a').forEach(a => a.addEventListener('click', e => {
-    const href = a.getAttribute('href');
-    if (href && !href.startsWith('#')) {
-      e.preventDefault();
-      window.location.href = href;
-      return;
-    }
+  document.querySelectorAll('.mobile-menu a').forEach(a => a.addEventListener('click', () => {
     document.getElementById('mobileMenu').classList.remove('open');
   }));
   document.addEventListener('click', e => {
     if (!e.target.closest('nav')) document.getElementById('mobileMenu').classList.remove('open');
   });
 
+  // ── Reveal on scroll ──────────────────────────────────────────────────────
   function checkReveal() {
     document.querySelectorAll('.reveal').forEach(el => {
       if (el.getBoundingClientRect().top < window.innerHeight - 60) el.classList.add('visible');
@@ -818,6 +846,7 @@
   }
   checkReveal();
 
+  // ── Count-up animation ────────────────────────────────────────────────────
   let counted = false;
   function countUp() {
     if (counted) return;
@@ -835,55 +864,69 @@
     });
   }
 
+  // ── Toast ─────────────────────────────────────────────────────────────────
   function showToast(msg) {
     const t = document.getElementById('toast');
     t.textContent = msg; t.classList.add('show');
     setTimeout(() => t.classList.remove('show'), 3500);
   }
 
+  // ── Donate ────────────────────────────────────────────────────────────────
   function selectAmt(btn) {
     document.querySelectorAll('.amt-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
   }
-
   function handleDonate() {
     const name  = document.getElementById('donorName').value.trim();
     const email = document.getElementById('donorEmail').value.trim();
     if (!name || !email) { showToast('Please enter your name and email to proceed.'); return; }
     if (!/\S+@\S+\.\S+/.test(email)) { showToast('Please enter a valid email address.'); return; }
-    showToast('Thank you, ' + name + '! Please use the bank details above to complete your transfer. God bless you!');
+    showToast('Thank you, ' + name + '! Please use the bank details above to complete your transfer. God bless you! 🙏');
     document.getElementById('donorName').value = '';
     document.getElementById('donorEmail').value = '';
   }
 
+  // ── Contact ───────────────────────────────────────────────────────────────
   function sendContact() {
     const name  = document.getElementById('cfName').value.trim();
     const email = document.getElementById('cfEmail').value.trim();
     const msg   = document.getElementById('cfMsg').value.trim();
     if (!name || !email || !msg) { showToast('Please fill in all required fields.'); return; }
-    showToast('Thank you, ' + name + '! Your message has been received. We will respond within 2-3 business days.');
+    showToast('Thank you, ' + name + '! Your message has been received. We will respond within 2–3 business days.');
     ['cfName','cfSurname','cfEmail','cfMsg'].forEach(id => document.getElementById(id).value = '');
     document.getElementById('cfType').selectedIndex = 0;
   }
 
+  // ── Gallery — load from DB and append to grid ─────────────────────────────
   async function loadGallery() {
     try {
-      const res = await fetch(API + '/gallery');
-      if (!res.ok) return;
+      const res    = await fetch(`${API}/gallery`);
+      if (!res.ok) return;  // silently skip if backend is down
       const photos = await res.json();
       if (!photos.length) return;
+
       const grid = document.getElementById('galleryGrid');
+
       photos.forEach(p => {
         const item = document.createElement('div');
         item.className = 'gallery-item reveal';
-        item.innerHTML =
-          '<img src="' + p.image_url + '" alt="' + p.title + '" onerror="this.parentElement.style.display=\'none\'"/>' +
-          '<div class="gallery-overlay"></div>' +
-          '<div class="gallery-caption"><h4>' + p.title + '</h4><p>' + p.description + '</p></div>';
+        item.innerHTML = `
+          <img src="https://backend-production-228ff.up.railway.app${p.image_url}"
+               alt="${p.title}"
+               onerror="this.parentElement.style.display='none'"/>
+          <div class="gallery-overlay"></div>
+          <div class="gallery-caption">
+            <h4>${p.title}</h4>
+            <p>${p.description}</p>
+          </div>`;
         grid.appendChild(item);
       });
+
+      // Trigger reveal check for newly added items
       checkReveal();
-    } catch(e) { /* Backend not reachable — static images still show */ }
+    } catch {
+      // Backend not reachable — static images still show, no error shown to visitor
+    }
   }
 
   loadGallery();

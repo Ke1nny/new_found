@@ -267,7 +267,7 @@
 
 <script>
   // Demo credentials
-  const CREDENTIALS = { username: 'admin', password: 'elias2025' };
+  const API = 'https://backend-production-228ff.up.railway.app';
 
   function togglePass() {
     const input = document.getElementById('password');
@@ -278,17 +278,15 @@
 
   function showAlert(msg, type = 'error') {
     const box = document.getElementById('alertBox');
-    const icon = document.getElementById('alertIcon');
-    const msgEl = document.getElementById('alertMsg');
     box.className = 'alert ' + type;
-    icon.textContent = type === 'error' ? '⚠' : '✓';
-    msgEl.textContent = msg;
+    document.getElementById('alertIcon').textContent = type === 'error' ? '⚠' : '✓';
+    document.getElementById('alertMsg').textContent = msg;
     box.style.display = 'flex';
   }
 
   function clearAlert() { document.getElementById('alertBox').style.display = 'none'; }
 
-  function handleLogin() {
+  async function handleLogin() {
     clearAlert();
     const username = document.getElementById('username').value.trim();
     const password = document.getElementById('password').value;
@@ -299,23 +297,34 @@
     document.getElementById('username').classList.remove('error');
     document.getElementById('password').classList.remove('error');
 
-    // Loading state
     btn.disabled = true;
     btn.innerHTML = '<span class="spinner"></span> Authenticating...';
 
-    setTimeout(() => {
-      if (username === CREDENTIALS.username && password === CREDENTIALS.password) {
-        showAlert('Login successful! Redirecting...', 'success');
-        setTimeout(() => { window.location.href = 'admin-panel.html'; }, 900);
-      } else {
-        showAlert('Invalid username or password. Please try again.');
+    try {
+      const res  = await fetch(`${API}/api/login`, {
+        method:  'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body:    JSON.stringify({ username, password }),
+      });
+      const data = await res.json();
+
+      if (!res.ok || !data.ok) {
+        showAlert(data.message || 'Invalid username or password.');
         btn.disabled = false;
         btn.textContent = 'Sign In to Dashboard';
+        return;
       }
-    }, 1200);
+
+      showAlert('Login successful! Redirecting...', 'success');
+      setTimeout(() => { window.location.href = 'admin-panel.html'; }, 900);
+
+    } catch (err) {
+      showAlert('Could not reach the server. Please try again.');
+      btn.disabled = false;
+      btn.textContent = 'Sign In to Dashboard';
+    }
   }
 
-  // Enter key
   document.addEventListener('keydown', e => { if (e.key === 'Enter') handleLogin(); });
 </script>
 </body>
